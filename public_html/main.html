@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankDB - Banking Database</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>BankDB</h2>
+                <p>Banking Database System</p>
+            </div>
+
+            <nav class="navigation">
+
+                <p class="nav-heading">MAIN</p>
+
+                <button class="nav-button active" data-page="home">
+                    Dashboard
+                </button>
+
+                <p class="nav-heading">DATABASE</p>
+
+                <button class="nav-button" data-page="customers">
+                    Customers
+                </button>
+
+                <button class="nav-button" data-page="accounts">
+                    Accounts
+                </button>
+
+                <button class="nav-button" data-page="cards">
+                    Cards
+                </button>
+
+                <button class="nav-button" data-page="branches">
+                    Branches
+                </button>
+
+                <button class="nav-button" data-page="employees">
+                    Employees
+                </button>
+
+                <button class="nav-button" data-page="locations">
+                    Locations
+                </button>
+
+                <p class="nav-heading">SQL OPERATIONS</p>
+
+                <button class="nav-button" data-page="queries">
+                    Query Reports
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>CSC 355 Project</p>
+                <p>Team Red</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="top-bar">
+                <h2 id="page-title">Dashboard</h2>
+                <p>Banking Database Management System</p>
+            </header>
+
+
+            <!-- Dashboard Home -->
+            <section class="page active" id="home">
+
+                <div class="welcome">
+                    <h1>Welcome to BankDB</h1>
+                    <p>
+                        Manage banking records, explore database
+                        relationships, and generate SQL reports.
+                    </p>
+                </div>
+
+                <h2>Database Management</h2>
+
+                <div class="dashboard-grid">
+
+                    <div class="dashboard-card">
+                        <h3>Customers</h3>
+                        <p>View and search customer records.</p>
+                        <button class="action-button" data-page="customers">
+                            View Customers
+                        </button>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Accounts</h3>
+                        <p>Explore customer banking accounts.</p>
+                        <button class="action-button" data-page="accounts">
+                            View Accounts
+                        </button>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Cards</h3>
+                        <p>View cards attached to accounts.</p>
+                        <button class="action-button" data-page="cards">
+                            View Cards
+                        </button>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Branches</h3>
+                        <p>Explore banking branch information.</p>
+                        <button class="action-button" data-page="branches">
+                            View Branches
+                        </button>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Employees</h3>
+                        <p>View employees and supervisors.</p>
+                        <button class="action-button" data-page="employees">
+                            View Employees
+                        </button>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Locations</h3>
+                        <p>Explore branch location records.</p>
+                        <button class="action-button" data-page="locations">
+                            View Locations
+                        </button>
+                    </div>
+
+                </div>
+
+                <h2>SQL Operations</h2>
+
+                <div class="dashboard-card">
+                    <h3>Query Reports</h3>
+                    <p>
+                        Execute SQL queries, stored functions,
+                        and stored procedures.
+                    </p>
+                    <button class="action-button" data-page="queries">
+                        Explore Queries
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- Customers -->
+            <section class="page" id="customers" hidden>
+
+                <h1>Customers</h1>
+                <p>View and search customer information.</p>
+
+                <div class="content-panel">
+
+                    <input type="text" id="customer-search"
+                        placeholder="Search customers...">
+
+                    <button class="action-button" id="search-customers">
+                        Search
+                    </button>
+
+                    <div id="customer-results">
+                        <p>Customer records will appear here.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Accounts -->
+            <section class="page" id="accounts" hidden>
+
+                <h1>Accounts</h1>
+                <p>View banking account information.</p>
+
+                <div class="content-panel" id="account-results">
+                    <p>Account records will appear here.</p>
+                </div>
+
+            </section>
+
+
+            <!-- Cards -->
+            <section class="page" id="cards" hidden>
+
+                <h1>Cards</h1>
+                <p>View cards attached to customer accounts.</p>
+
+                <div class="content-panel" id="card-results">
+                    <p>Card records will appear here.</p>
+                </div>
+
+            </section>
+
+
+            <!-- Branches -->
+            <section class="page" id="branches" hidden>
+
+                <h1>Branches</h1>
+                <p>View banking branch information.</p>
+
+                <div class="content-panel" id="branch-results">
+                    <p>Branch records will appear here.</p>
+                </div>
+
+            </section>
+
+
+            <!-- Employees -->
+            <section class="page" id="employees" hidden>
+
+                <h1>Employees</h1>
+                <p>View employee and supervisor information.</p>
+
+                <div class="content-panel" id="employee-results">
+                    <p>Employee records will appear here.</p>
+                </div>
+
+            </section>
+
+
+            <!-- Locations -->
+            <section class="page" id="locations" hidden>
+
+                <h1>Locations</h1>
+                <p>View banking branch locations.</p>
+
+                <div class="content-panel" id="location-results">
+                    <p>Location records will appear here.</p>
+                </div>
+
+            </section>
+
+
+            <!-- SQL Queries -->
+            <section class="page" id="queries" hidden>
+
+                <h1>SQL Query Reports</h1>
+
+                <p>
+                    Select a query to execute against the banking database.
+                </p>
+
+                <div class="content-panel">
+
+                    <h2>SELECT Queries</h2>
+
+                    <div class="query-list">
+
+                        <button class="query-button" data-query="query1">
+                            Customer and Account JOIN
+                        </button>
+
+                        <button class="query-button" data-query="query2">
+                            Customer, Account, and Card JOIN
+                        </button>
+
+                        <button class="query-button" data-query="query3">
+                            Employee Self-JOIN
+                        </button>
+
+                        <button class="query-button" data-query="query4">
+                            Aggregate Query
+                        </button>
+
+                        <button class="query-button" data-query="query5">
+                            GROUP BY and HAVING
+                        </button>
+
+                        <button class="query-button" data-query="query6">
+                            Customer Name Search (LIKE)
+                        </button>
+
+                        <button class="query-button" data-query="query7">
+                            Subquery
+                        </button>
+
+                    </div>
+
+                    <h2>Stored Function and Procedure</h2>
+
+                    <div class="query-list">
+
+                        <button class="query-button" data-query="function">
+                            Execute Stored Function
+                        </button>
+
+                        <button class="query-button" data-query="procedure">
+                            Execute Stored Procedure
+                        </button>
+
+                    </div>
+
+                    <h2>Additional Queries</h2>
+
+                    <div class="query-list">
+
+                        <button class="query-button" data-query="query10">
+                            Additional Database Query
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Query Results -->
+                <div class="content-panel">
+
+                    <h2>Query Results</h2>
+
+                    <div id="query-description">
+                        Select a query to see its results.
+                    </div>
+
+                    <div id="query-results">
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="main.js"></script>
+
+</body>
+</html>
